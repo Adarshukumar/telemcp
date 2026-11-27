@@ -1,12 +1,14 @@
 <div align="center">
-  <h1>✦ TGMCP</h1>
+  <h1>✦ TeleMCP</h1>
   <p><strong>Telegram Model Context Protocol</strong></p>
-  <p>Bring Telegram workflows into MCP-compatible AI assistants.</p>
+  <p>Connect Telegram workflows to AI assistants through the Model Context Protocol.</p>
   <p>
+    <a href="https://github.com/Adarshukumar/telemcp">
+      <img src="https://img.shields.io/badge/PROJECT-TeleMCP-18181B?style=for-the-badge" alt="TeleMCP project">
+    </a>
     <a href="https://github.com/Adarshukumar/">
       <img src="https://img.shields.io/badge/MAINTAINER-Adarsh%20Kumar-18181B?style=for-the-badge" alt="Maintainer: Adarsh Kumar">
     </a>
-    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.8 or newer">
     <a href="https://modelcontextprotocol.io/">
       <img src="https://img.shields.io/badge/PROTOCOL-MCP-7657D6?style=for-the-badge" alt="Model Context Protocol">
     </a>
@@ -15,48 +17,48 @@
     </a>
   </p>
   <p>
-    <a href="https://github.com/Adarshukumar/">GitHub · Adarsh Kumar</a>
-    &nbsp;•&nbsp;
-    <a href="https://modelcontextprotocol.io/">Model Context Protocol</a>
-    &nbsp;•&nbsp;
+    <a href="https://github.com/Adarshukumar/telemcp">Repository</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/Adarshukumar/telemcp/issues">Issues</a>
+    &nbsp;·&nbsp;
+    <a href="https://modelcontextprotocol.io/">MCP documentation</a>
+    &nbsp;·&nbsp;
     <a href="https://core.telegram.org/api">Telegram API</a>
   </p>
 </div>
 
 ---
 
-## ✨ What is TGMCP?
+## ✨ What is TeleMCP?
 
-**TGMCP** is a Python-based Model Context Protocol (MCP) integration for Telegram. It exposes Telegram account capabilities as tools that an MCP-compatible AI application can discover and call.
+**TeleMCP** is a Python-based integration that exposes Telegram account operations as tools for applications that support the **Model Context Protocol (MCP)**. It lets an MCP-compatible AI client work with Telegram chats, messages, contacts, groups, channels, media, and supported profile operations through a configured Telegram account.
 
-Use it to work with conversations, messages, contacts, groups, channels, media, and profile operations from an AI client—using your own Telegram API credentials.
-
-> TGMCP runs as a local MCP process, but it communicates with Telegram over the network. Local execution does not mean that Telegram API requests or account data never leave your device.
+TeleMCP runs as a local MCP process and communicates with Telegram over the network. Local execution does **not** mean that Telegram API requests or account data never leave your device.
 
 ## At a glance
 
-| Area | What it provides |
+| Area | Capabilities |
 |---|---|
 | **Chats** | Discover conversations, inspect chats, send messages, archive and mute chats |
 | **Messages** | Read history, search, reply, forward, edit, delete, and pin messages |
 | **Contacts** | Search, add, remove, import, export, block, and unblock contacts |
-| **Groups & channels** | Create and manage groups/channels, members, invitations, and permissions |
+| **Groups & channels** | Create and manage groups and channels, members, invitations, and permissions |
 | **Media** | Send files, voice messages, stickers, and GIFs; inspect and download media |
-| **Profile** | Read account details and manage supported profile and privacy settings |
+| **Profile** | Read account information and manage supported profile and privacy settings |
 
-## How it fits together
+## How it works
 
 ```mermaid
 flowchart LR
-    A[AI assistant / MCP host] <-->|MCP requests and results| B[TGMCP server]
+    A[AI assistant / MCP host] <-->|MCP requests and results| B[TeleMCP server]
     B <-->|Telegram API requests| C[Telegram]
 ```
 
-The MCP client launches TGMCP as a local process. The assistant calls the tools exposed by TGMCP, and TGMCP performs the corresponding Telegram operation using the configured account credentials.
+The MCP host launches TeleMCP as a local process. The assistant discovers the tools exposed by the server, calls the relevant tool, and receives the result from TeleMCP.
 
 ## 🧰 Tool showcase
 
-The project documentation describes the following tool groups. The tools available to a running server depend on the installed code version and the corresponding `TGMCP_ENABLE_*_TOOLS` settings.
+The following tool names are documented for this project. The tools available at runtime depend on the installed code version and its configuration.
 
 <details open>
   <summary><strong>Chats</strong></summary>
@@ -148,45 +150,45 @@ The project documentation describes the following tool groups. The tools availab
 
 ## 🚀 Installation
 
-Use the source in this repository. Run the installation command from the project root, where `pyproject.toml` is located:
+### Clone the repository
+
+```bash
+git clone https://github.com/Adarshukumar/telemcp.git
+cd telemcp
+```
+
+### Install from source
+
+Run this from the project root, where `pyproject.toml` is located:
 
 ```bash
 python -m pip install -e .
 ```
 
-The published PyPI distribution named `tgmcp` is a separate release channel. Installing it with `pip install tgmcp` does not necessarily install the code in this maintained repository. Use the source-install command above when you specifically want this checkout.
+Using an editable install means changes made in this checkout are available to the installed Python environment.
 
 ## 🔐 Telegram credentials
 
-Create a `.env` file in your local project directory, or provide the same variables through your MCP client's environment configuration:
+TeleMCP requires Telegram API credentials. Create a private `.env` file in your project directory, or provide the same values through your MCP client's environment configuration:
 
 ```dotenv
 TELEGRAM_API_ID=your_api_id
 TELEGRAM_API_HASH=your_api_hash
-TELEGRAM_SESSION_NAME=tgmcp
+TELEGRAM_SESSION_NAME=telemcp
 # Optional alternative to a session file:
 # TELEGRAM_SESSION_STRING=your_session_string
-
-# Optional tool switches (all default to true)
-# TGMCP_ENABLE_CHAT_TOOLS=true
-# TGMCP_ENABLE_CONTACT_TOOLS=true
-# TGMCP_ENABLE_MESSAGE_TOOLS=true
-# TGMCP_ENABLE_GROUP_TOOLS=true
-# TGMCP_ENABLE_MEDIA_TOOLS=true
-# TGMCP_ENABLE_PROFILE_TOOLS=true
-# TGMCP_ENABLE_ADMIN_TOOLS=true
 ```
 
-Get your Telegram API ID and API hash through [Telegram's official API development page](https://my.telegram.org/apps). Do not publish your API hash, session string, or `.session` file.
+Get your API ID and API hash from [Telegram's official API development page](https://my.telegram.org/apps). Never commit your API hash, session string, `.env` file, or `.session` file.
 
 ### First-time authentication
 
-Choose one authentication method:
+Choose one authentication method.
 
-**Session string (portable):**
+**Session string:**
 
 ```bash
-python -m tgmcp.session_string_generator
+python -m telemcp.session_string_generator
 ```
 
 Add the generated value to `TELEGRAM_SESSION_STRING` in your private environment. Treat it like a password: anyone who obtains it may be able to access the authenticated Telegram session.
@@ -194,24 +196,24 @@ Add the generated value to `TELEGRAM_SESSION_STRING` in your private environment
 **Session file:**
 
 ```bash
-python -m tgmcp.authenticate
+python -m telemcp.authenticate
 ```
 
-This creates a local `.session` file. Keep it private and out of version control.
+This creates a local session file. Keep it private and out of version control.
 
 ## 🔌 Connect to an MCP client
 
 ### Visual Studio Code
 
-For the VS Code editor-managed MCP configuration, create or update `.vscode/mcp.json`. This example prompts for credentials instead of putting real secrets in the repository:
+Add a server entry to `.vscode/mcp.json`. This example uses Python to launch the TeleMCP module and prompts for credentials instead of storing real secrets in the repository:
 
 ```json
 {
   "servers": {
     "telegram": {
       "type": "stdio",
-      "command": "tgmcp",
-      "args": ["start"],
+      "command": "python",
+      "args": ["-m", "telemcp"],
       "env": {
         "TELEGRAM_API_ID": "${input:telegram-api-id}",
         "TELEGRAM_API_HASH": "${input:telegram-api-hash}",
@@ -244,23 +246,21 @@ For the VS Code editor-managed MCP configuration, create or update `.vscode/mcp.
 
 The example uses the session-string method. For file-based authentication, replace `TELEGRAM_SESSION_STRING` with `TELEGRAM_SESSION_NAME` and use the session name configured on your machine. Keep the session file local.
 
-MCP configuration formats vary between clients. Use the configuration format documented by your chosen client; do not assume that a VS Code `servers` block can be pasted unchanged into another application.
+The Python executable used by the MCP client must be the environment where TeleMCP is installed. MCP client configuration formats differ; adapt the example to the client you use.
 
 ## ▶️ Run locally
 
-Start the server using the module entry point documented by the project:
+From the project root, start the module with:
 
 ```bash
-python -m tgmcp
+python -m telemcp
 ```
-
-The VS Code example above uses the installed `tgmcp start` command. If the executable is not available in your shell, check that the project environment is installed and activated, then try the module entry point.
 
 ## 🐍 Use from Python
 
 ```python
 import asyncio
-from tgmcp import client
+from telemcp import client
 
 
 async def main() -> None:
@@ -269,7 +269,7 @@ async def main() -> None:
         me = await client.get_me()
         print(f"Connected account: {me.first_name}")
 
-        await client.send_message("username", "Hello from TGMCP!")
+        await client.send_message("username", "Hello from TeleMCP!")
     finally:
         await client.disconnect()
 
@@ -280,54 +280,35 @@ if __name__ == "__main__":
 
 Replace `username` with the intended Telegram username or chat reference. Use this example only with an account and conversations you are authorized to access.
 
-## 🎛️ Configure the available tool groups
+## ⚙️ Tool configuration
 
-Each tool group can be enabled or disabled with an environment variable. The documented default is `true` for every group.
-
-| Environment variable | Tool group |
-|---|---|
-| `TGMCP_ENABLE_CHAT_TOOLS` | Chats |
-| `TGMCP_ENABLE_CONTACT_TOOLS` | Contacts |
-| `TGMCP_ENABLE_MESSAGE_TOOLS` | Messages |
-| `TGMCP_ENABLE_GROUP_TOOLS` | Groups and channels |
-| `TGMCP_ENABLE_MEDIA_TOOLS` | Media |
-| `TGMCP_ENABLE_PROFILE_TOOLS` | Profile |
-| `TGMCP_ENABLE_ADMIN_TOOLS` | Administrative actions |
-
-For example, disable administrative and group operations when they are not needed:
-
-```dotenv
-TGMCP_ENABLE_ADMIN_TOOLS=false
-TGMCP_ENABLE_GROUP_TOOLS=false
-```
-
-Set these values before starting the server. Tool availability is determined by the configuration loaded by the process.
+TeleMCP's tool groups are controlled by environment settings in the project configuration. The exact variable names should match the implementation in [`telemcp/tool_config.py`](telemcp/tool_config.py). Check that file in your checkout before adding optional switches to an MCP client configuration; renaming a variable in documentation alone does not change the runtime behavior.
 
 ## 🛡️ Security notes
 
-- Keep `TELEGRAM_API_HASH`, `TELEGRAM_SESSION_STRING`, and `.session` files private.
+- Keep `TELEGRAM_API_HASH`, `TELEGRAM_SESSION_STRING`, and session files private.
 - Add `.env`, `*.session`, and local credential files to `.gitignore` before committing.
 - Prefer environment variables or your MCP client's secret/input mechanism over hard-coded credentials.
 - Enable only the tool groups required for the task, especially administrative tools.
 - Review Telegram actions before allowing an AI client to send, edit, delete, forward, or administer content.
-- TGMCP needs network access to Telegram. Review the account permissions and trust boundary of every MCP client you connect.
+- TeleMCP needs network access to Telegram. Review the account permissions and trust boundary of every MCP client you connect.
 
 ## 🧪 Verification checklist
 
-Before calling a deployment or release production-ready, verify these items in the actual checkout:
+Before treating a checkout as ready for use, verify it in the environment where you intend to run it:
 
-- [ ] Install the package successfully in a clean virtual environment.
+- [ ] Install the project in a clean virtual environment.
 - [ ] Generate a session using the chosen authentication method.
 - [ ] Start the MCP server and confirm that the client can discover its tools.
 - [ ] Test read-only operations before enabling message-sending or administrative actions.
-- [ ] Confirm that disabled tool groups are not exposed by the running server.
+- [ ] Confirm that optional tool-group settings behave as expected.
 - [ ] Confirm that `.env` and session files are excluded from Git.
 
-This README documents the commands and tool names present in the supplied project documentation. The checklist is intentionally included so that live behavior can be verified against the exact code being published; it is not a claim that these tests have already been run.
+This README describes the documented project interface; the checklist is included so that runtime behavior can be verified against the exact checkout. It is not a claim that these tests have already been run.
 
 ## 🤝 Contributing
 
-Contributions, bug reports, and documentation improvements are welcome. Please include the Python version, the MCP client being used, the relevant tool name, and a sanitized error message when reporting a problem. Never include API hashes, session strings, phone numbers, or private chat content in an issue.
+Contributions, bug reports, and documentation improvements are welcome. When reporting an issue, include the Python version, MCP client, relevant tool name, and a sanitized error message. Never include API hashes, session strings, phone numbers, or private chat content in an issue.
 
 ## 📄 License and maintenance
 
